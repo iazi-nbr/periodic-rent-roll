@@ -49,7 +49,7 @@ const categories={
 'Rent analysis':['Market range','Lower range (p.m.)','Lower range (p.a.)','Lower range (p.a./m²)','Upper range (p.m.)','Upper range (p.a.)','Upper range (p.a./m²)']};
 const allColumns=Object.values(categories).flat();
 const defaults=['Object ID','Type','Floor','Rooms','Surface (m²)','Tenant','Contract start','Contract end','Property ID','Surface type (HNF)','Valid from','Net rent (p.m.)','Market range','Market rent (p.m.)','Net vs Market (%)'];
-let mode='objects', groupChoices={objects:'Object',period:'Object',period2:'Object'}, changeFilters=new Set(), selected={objects:new Set(defaults),period:new Set(defaults),period2:new Set(defaults)}, reference='2026-12-01';
+let mode='objects', groupChoices={objects:'None',period:'Object',period2:'Object'}, changeFilters=new Set(), selected={objects:new Set(defaults),period:new Set(defaults),period2:new Set(defaults)}, reference='2026-12-01';
 function build(){
  const from=mode==='objects'?reference:applied.from,to=mode==='objects'?reference:applied.to,q=el('search').value.toLowerCase().trim(),out=[];
  data.forEach((o,i)=>{
