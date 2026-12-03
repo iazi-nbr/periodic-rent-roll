@@ -69,7 +69,7 @@ function build(){
    const hasRent=active.some(p=>p.events.includes('Rent change'));
    const hasContract=active.some(p=>p.events.includes('Contract change'));
    const matchesProfile=periodFilter==='none'||(periodFilter==='only-rent'&&hasRent&&!hasContract)||(periodFilter==='only-contract'&&hasContract&&!hasRent)||(periodFilter==='both'&&hasRent&&hasContract)||(periodFilter==='no-change'&&!hasRent&&!hasContract);
-   if(!matchesProfile)continue;
+   if(!matchesProfile)return;
    const viewOnly=periodFilter==='rent-only-view'||periodFilter==='contract-only-view';
    const wanted=periodFilter==='rent-only-view'?'Rent change':'Contract change';
    active.forEach((p,j)=>{
