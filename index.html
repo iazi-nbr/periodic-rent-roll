@@ -66,12 +66,14 @@ function build(){
   });
   const active=history.filter(p=>p.start<=to&&p.end>=from);
   if(mode==='period'){
-   const hasRent=active.some(p=>p.events.includes('Rent change'));
-   const hasContract=active.some(p=>p.events.includes('Contract change'));
-   const matchesProfile=periodFilter==='none'||(periodFilter==='only-rent'&&hasRent&&!hasContract)||(periodFilter==='only-contract'&&hasContract&&!hasRent)||(periodFilter==='both'&&hasRent&&hasContract)||(periodFilter==='no-change'&&!hasRent&&!hasContract);
-   if(!matchesProfile)return;
    const viewOnly=periodFilter==='rent-only-view'||periodFilter==='contract-only-view';
    const wanted=periodFilter==='rent-only-view'?'Rent change':'Contract change';
+   const hasRent=active.some(p=>p.events.includes('Rent change'));
+   const hasContract=active.some(p=>p.events.includes('Contract change'));
+   if(!viewOnly){
+    const matchesProfile=periodFilter==='none'||(periodFilter==='only-rent'&&hasRent&&!hasContract)||(periodFilter==='only-contract'&&hasContract&&!hasRent)||(periodFilter==='both'&&hasRent&&hasContract)||(periodFilter==='no-change'&&!hasRent&&!hasContract);
+    if(!matchesProfile)return;
+   }
    active.forEach((p,j)=>{
     const labels=viewOnly?(j===0?[]:p.events.filter(e=>e===wanted)):(j===0?['Baseline']:p.events);
     for(const change of labels){
